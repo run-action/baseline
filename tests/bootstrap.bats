@@ -156,7 +156,8 @@ YAML
   cp -R "$ROOT/templates/default/." .
   printf '#!/usr/bin/env bash\necho hi\n' >hello.sh
   git add -A
-  run make lint NIX=0
+  # CI blanks the tokens, and zizmor rejects an empty one even offline.
+  run env -u GH_TOKEN -u GITHUB_TOKEN make lint NIX=0
   [ "$status" -eq 0 ]
 }
 
