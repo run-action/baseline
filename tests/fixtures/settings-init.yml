@@ -1,0 +1,22 @@
+# Shaped like the file `gh-settings init` writes (trimmed).
+repository:
+  delete_branch_on_merge: true
+  allow_squash_merge: true
+
+repository_extra:
+  allow_auto_merge: true
+  allow_update_branch: true
+
+rulesets:
+  - name: default branch protection
+    target: branch
+    enforcement: active
+    conditions:
+      ref_name:
+        include: ["~DEFAULT_BRANCH"]
+        exclude: []
+    rules:
+      - type: deletion
+      - type: pull_request
+        parameters:
+          required_approving_review_count: 0

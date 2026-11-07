@@ -1,0 +1,71 @@
+# Repository settings, synced by run-action/gh-settings
+# (https://github.com/run-action/gh-settings). Apply with admin rights:
+#   nix run github:run-action/gh-settings -- sync
+
+repository:
+  description: "Shared Renovate preset, repo template and bootstrap for maintained repos."
+  topics:
+    - renovate
+    - renovate-config
+    - nix-flake-template
+    - github
+    - automation
+  delete_branch_on_merge: true
+  allow_squash_merge: true
+  allow_merge_commit: false
+  allow_rebase_merge: false
+  enable_vulnerability_alerts: true
+  # Renovate opens security PRs from the Dependabot alerts.
+  enable_automated_security_fixes: false
+  enable_secret_scanning: true
+  enable_secret_scanning_push_protection: true
+  enable_private_vulnerability_reporting: true
+  enable_immutable_releases: true
+
+repository_extra:
+  # Renovate's automerge relies on these.
+  allow_auto_merge: true
+  allow_update_branch: true
+
+actions:
+  default_workflow_permissions: read
+  can_approve_pull_request_reviews: false
+
+rulesets:
+  - name: default branch protection
+    target: branch
+    enforcement: active
+    conditions:
+      ref_name:
+        include: ["~DEFAULT_BRANCH"]
+        exclude: []
+    rules:
+      - type: deletion
+      - type: non_fast_forward
+      - type: required_linear_history
+      - type: pull_request
+        parameters:
+          required_approving_review_count: 0
+          dismiss_stale_reviews_on_push: true
+          require_code_owner_review: false
+          require_last_push_approval: false
+          required_review_thread_resolution: true
+      # Job ids from workflows/ci.yml. Without them auto-merge would land a
+      # bump PR before CI finishes.
+      - type: required_status_checks
+        parameters:
+          strict_required_status_checks_policy: true
+          required_status_checks:
+            - context: lint
+            - context: test
+
+  - name: release tags
+    target: tag
+    enforcement: active
+    conditions:
+      ref_name:
+        include: ["refs/tags/v*"]
+        exclude: []
+    rules:
+      - type: deletion
+      - type: update

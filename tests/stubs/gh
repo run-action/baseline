@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+#
+# Stands in for gh in tests/bootstrap.bats. Appends each call to $STUB_LOG and
+# answers the queries bootstrap.sh makes:
+#   gh repo view                "owner/repo main"
+#   gh pr list                  $STUB_DIR/pr_head (the --jq result)
+#   gh api .../check-runs...    one check run per line of $STUB_DIR/checks,
+#                               run through the real --jq filter
+#   gh issue list               $STUB_DIR/issues (the --jq result)
+# Anything else succeeds silently.
+
+set -euo pipefail
+
+printf '%s\n' "$*" >>"$STUB_LOG"
+
+case "$1 ${2:-}" in
+  "repo view") echo "owner/repo main" ;;
+  "issue list") cat "$STUB_DIR/issues" 2>/dev/null || true ;;
+  "pr list") cat "$STUB_DIR/pr_head" 2>/dev/null || true ;;
+  "api "*/check-runs*)
+    filter=.
+    args=("$@")
+    for ((i = 0; i < ${#args[@]} - 1; i++)); do
+      [[ "${args[i]}" == --jq ]] && filter="${args[i + 1]}"
+    done
+    jq -R '{name: .}' "$STUB_DIR/checks" 2>/dev/null |
+      jq -s '{check_runs: .}' | jq -r "$filter"
+    ;;
+esac

@@ -1,0 +1,48 @@
+{
+  "nodes": {
+    "gh-settings": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1793662232,
+        "narHash": "sha256-kQgGBVQBggQa4pXtVSdduOfxbwTxqtrC1fIeNKiSv68=",
+        "owner": "run-action",
+        "repo": "gh-settings",
+        "rev": "c831f5644d1100fa128ef86ef01eabc597c2d749",
+        "type": "github"
+      },
+      "original": {
+        "owner": "run-action",
+        "repo": "gh-settings",
+        "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1793977579,
+        "narHash": "sha256-WrSODdZFVIs/Hh2NzC0bY+ROByi0bATg8WfePX8dPj8=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "4fe25e12eb9f4c744966dd3de5a05246cf098601",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixpkgs-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "gh-settings": "gh-settings",
+        "nixpkgs": "nixpkgs"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}

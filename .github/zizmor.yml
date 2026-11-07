@@ -1,0 +1,5 @@
+rules:
+  # Wants `uses: $/` instead of `uses: ./` for this repo's own action. Kept as
+  # ./ until actionlint and older GHES runners understand the new syntax.
+  self-repository:
+    disable: true

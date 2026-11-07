@@ -1,0 +1,31 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "run-action/baseline: keep every dependency current, merging what passes CI.",
+  "extends": ["config:best-practices", ":dependencyDashboard"],
+  "minimumReleaseAge": "7 days",
+  "nix": {
+    "enabled": true
+  },
+  "lockFileMaintenance": {
+    "enabled": true,
+    "automerge": true,
+    "schedule": ["before 6am on monday"]
+  },
+  "packageRules": [
+    {
+      "description": "Merge non-major updates once the required checks pass.",
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest", "pinDigest"],
+      "automerge": true
+    },
+    {
+      "description": "Merge runner label bumps (runs-on: ubuntu-XX.XX), majors included.",
+      "matchDepTypes": ["github-runner"],
+      "automerge": true
+    },
+    {
+      "description": "Flake inputs are git refs without release timestamps, which minimumReleaseAge would hold back forever.",
+      "matchManagers": ["nix"],
+      "minimumReleaseAge": null
+    }
+  ]
+}

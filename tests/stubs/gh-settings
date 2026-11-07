@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+#
+# Stands in for run-action/gh-settings in tests/bootstrap.bats: logs each call
+# to $STUB_LOG; `init` writes tests/fixtures/settings-init.yml.
+
+set -euo pipefail
+
+printf 'gh-settings %s\n' "$*" >>"$STUB_LOG"
+if [[ "$1" == init ]]; then
+  mkdir -p .github
+  cp "$(dirname "$0")/../fixtures/settings-init.yml" .github/settings.yml
+fi
