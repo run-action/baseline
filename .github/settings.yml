@@ -5,15 +5,11 @@
 repository:
   description: "Shared Renovate preset, repo template and bootstrap for maintained repos."
   topics:
-    - renovate
-    - renovate-config
-    - nix-flake-template
-    - github
-    - automation
+    - experimental
   delete_branch_on_merge: true
   allow_squash_merge: true
   allow_merge_commit: false
-  allow_rebase_merge: false
+  allow_rebase_merge: true
   enable_vulnerability_alerts: true
   # Renovate opens security PRs from the Dependabot alerts.
   enable_automated_security_fixes: false
@@ -23,6 +19,7 @@ repository:
   enable_immutable_releases: true
 
 repository_extra:
+  visibility: public
   # Renovate's automerge relies on these.
   allow_auto_merge: true
   allow_update_branch: true
